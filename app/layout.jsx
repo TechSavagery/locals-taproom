@@ -32,6 +32,12 @@ export default function RootLayout({ children }) {
   }, []);
   return (
     <html suppressHydrationWarning={true} className="html" lang="en">
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap"
+        />
+      </head>
       <body>
         {children}
         {showCursor && (
