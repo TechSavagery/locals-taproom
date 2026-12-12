@@ -51,21 +51,25 @@ const OnTap = () => {
         {onTapContent.map((val) => {
           const isActive = activeId === val.id;
           const isInView = inViewIds.has(val.id);
-          const fillLevel = isActive ? val.body : isInView ? Math.min(38, val.body * 0.45) : 8;
+          const fillLevel = isActive
+            ? val.body
+            : isInView
+              ? Math.min(38, val.body * 0.45)
+              : 8;
 
           return (
             <div
               id={`on-tap-${val.anchor}`}
               className="col-xl-4 col-lg-6"
               key={val.id}
+              data-aos="fade"
+              data-aos-delay={val.delayAnimation}
             >
               <div
                 className={`lt-tap-card lt-tap-card--${val.liquid}${
                   isActive ? " is-poured" : ""
                 }${isInView ? " is-in-view" : ""}`}
                 data-tap-id={val.id}
-                data-aos="fade"
-                data-aos-delay={val.delayAnimation}
                 ref={(node) => {
                   if (node) cardRefs.current.set(val.id, node);
                   else cardRefs.current.delete(val.id);
@@ -105,7 +109,10 @@ const OnTap = () => {
                   </div>
                   <h3 className="lt-tap-card__title">{val.title}</h3>
 
-                  <div className="lt-tap-card__abv" aria-label={`About ${val.abv}% ABV`}>
+                  <div
+                    className="lt-tap-card__abv"
+                    aria-label={`About ${val.abv}% ABV`}
+                  >
                     <div className="lt-tap-card__abv-label">
                       <span>ABV</span>
                       <strong>{val.abv.toFixed(1)}%</strong>
@@ -114,7 +121,10 @@ const OnTap = () => {
                       <span
                         className="lt-tap-card__abv-fill"
                         style={{
-                          width: isActive || isInView ? `${Math.min(val.abv * 6.2, 100)}%` : "12%",
+                          width:
+                            isActive || isInView
+                              ? `${Math.min(val.abv * 6.2, 100)}%`
+                              : "12%",
                         }}
                       />
                     </div>

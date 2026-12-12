@@ -175,15 +175,21 @@
       radial-gradient(circle at 55% 35%, #fff 0 16%, transparent 17%),
       radial-gradient(circle at 78% 50%, #fff 0 14%, transparent 15%),
       var(--lt-foam);
-    opacity: 0.95;
-    transform: scaleY(0.7);
+    opacity: 0.35;
+    transform: scaleY(0.45);
     transform-origin: top center;
     transition: transform 700ms ease, opacity 700ms ease;
   }
 
+  &.is-in-view &__foam {
+    opacity: 0.65;
+    transform: scaleY(0.7);
+  }
+
   &.is-poured &__foam,
   &:hover &__foam {
-    transform: scaleY(1);
+    opacity: 0.98;
+    transform: scaleY(1.15);
   }
 
   &__bubbles {
@@ -199,7 +205,7 @@
       border-radius: 50%;
       background: var(--lt-bubble);
       opacity: 0;
-      animation: lt-bubble 2.8s ease-in infinite;
+      animation: none;
     }
 
     i:nth-child(1) {
@@ -224,9 +230,8 @@
   }
 
   &.is-poured &__bubbles i,
-  &:hover &__bubbles i,
-  &.is-in-view &__bubbles i {
-    opacity: 1;
+  &:hover &__bubbles i {
+    animation: lt-bubble 2.8s ease-in infinite;
   }
 
   &__meta {
