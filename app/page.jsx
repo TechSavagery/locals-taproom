@@ -15,14 +15,56 @@ import Testimonial from "../components/testimonial/Testimonial";
 import Image from "next/image";
 import OnTap from "@/components/service/OnTap";
 import ImageGridFour from "../components/image-grid/ImageGridFour";
+import { onTapContent } from "../data/onTap";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, CONTACT, INSTAGRAM_URL } from "../lib/site";
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Locals Taproom || Avila Beach, CA",
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Locals Taproom || Avila Beach, CA",
+    description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    type: "website",
+  },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BarOrPub",
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  telephone: CONTACT.phone,
+  email: CONTACT.email,
+  sameAs: [INSTAGRAM_URL],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: CONTACT.street,
+    addressLocality: CONTACT.locality,
+    addressRegion: CONTACT.region,
+    postalCode: CONTACT.postalCode,
+    addressCountry: CONTACT.country,
+  },
+  hasMenu: onTapContent.map((item) => ({
+    "@type": "MenuItem",
+    name: item.title.trim(),
+    description: item.subTitle.toLowerCase(),
+    url: `${SITE_URL}/#on-tap-${item.anchor}`,
+  })),
 };
 
 const HomeDefault = () => {
   return (
     <div className="ptf-site-wrapper animsition  ptf-is--home-default">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       {/* End Page SEO Content */}
 
       <HeaderHomeDefault />
