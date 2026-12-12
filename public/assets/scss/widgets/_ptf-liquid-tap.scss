@@ -103,135 +103,85 @@
     --lt-foam: rgba(255, 250, 230, 0.85);
   }
 
-  &__glass {
+  /* Merch-matched shaker pint (wider rim, taper, thick foot + Locals logo) */
+  &__pint {
     position: relative;
-    width: 72px;
-    height: 168px;
-    margin-top: 0.35rem;
-    border: 2px solid var(--lt-glass-edge);
-    border-bottom-left-radius: 18px 28px;
-    border-bottom-right-radius: 18px 28px;
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
-    background:
-      linear-gradient(90deg, rgba(255, 255, 255, 0.18), transparent 28%, transparent 72%, rgba(255, 255, 255, 0.1)),
-      rgba(255, 255, 255, 0.05);
-    overflow: hidden;
-    box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.12);
+    width: 78px;
+    height: 176px;
+    margin-top: 0.15rem;
+    flex-shrink: 0;
   }
 
-  &__rim {
-    position: absolute;
-    top: 0;
-    left: -4px;
-    right: -4px;
-    height: 10px;
-    border: 2px solid var(--lt-glass-edge);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
+  &__pint-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.22));
   }
 
-  &__liquid {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: var(--lt-fill, 8%);
-    background: linear-gradient(180deg, var(--lt-liquid-1), var(--lt-liquid-2));
-    transition: height 900ms cubic-bezier(0.22, 1, 0.36, 1);
-    overflow: hidden;
+  &__pint-wall {
+    fill: rgba(255, 255, 255, 0.08);
   }
 
-  &__wave {
-    position: absolute;
-    left: -20%;
-    width: 140%;
-    height: 18px;
-    border-radius: 40%;
-    background: rgba(255, 255, 255, 0.18);
-    animation: lt-wave 3.4s ease-in-out infinite;
+  &__pint-outline {
+    stroke: var(--lt-glass-edge);
+    stroke-width: 2.2;
+  }
 
-    &--1 {
-      top: -8px;
-      opacity: 0.7;
-    }
+  &__pint-rim {
+    stroke: rgba(255, 255, 255, 0.7);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+
+  &__pint-foot {
+    fill: rgba(255, 255, 255, 0.14);
+    stroke: var(--lt-glass-edge);
+    stroke-width: 1.6;
+  }
+
+  &__pint-foot-edge {
+    fill: rgba(255, 255, 255, 0.12);
+    stroke: rgba(255, 255, 255, 0.28);
+    stroke-width: 1;
+  }
+
+  &__pint-logo {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: 58%;
+    transform: translate(-50%, -50%);
+    opacity: 0.92;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+  }
+
+  &__liquid-rect {
+    transition: y 900ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &__foam-ellipse {
+    transition: cy 900ms cubic-bezier(0.22, 1, 0.36, 1),
+      ry 700ms ease,
+      opacity 700ms ease;
+  }
+
+  &__bubble {
+    opacity: 0.75;
+    animation: lt-bubble-svg 2.8s ease-in infinite;
 
     &--2 {
-      top: -2px;
-      opacity: 0.35;
-      animation-duration: 4.2s;
-      animation-direction: reverse;
-    }
-  }
-
-  &__foam {
-    position: absolute;
-    left: -5%;
-    right: -5%;
-    top: -10px;
-    height: 22px;
-    border-radius: 50% 50% 40% 40%;
-    background: radial-gradient(circle at 30% 40%, #fff 0 18%, transparent 19%),
-      radial-gradient(circle at 55% 35%, #fff 0 16%, transparent 17%),
-      radial-gradient(circle at 78% 50%, #fff 0 14%, transparent 15%),
-      var(--lt-foam);
-    opacity: 0.35;
-    transform: scaleY(0.45);
-    transform-origin: top center;
-    transition: transform 700ms ease, opacity 700ms ease;
-  }
-
-  &.is-in-view &__foam {
-    opacity: 0.65;
-    transform: scaleY(0.7);
-  }
-
-  &.is-poured &__foam,
-  &:hover &__foam {
-    opacity: 0.98;
-    transform: scaleY(1.15);
-  }
-
-  &__bubbles {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-
-    i {
-      position: absolute;
-      bottom: 8%;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--lt-bubble);
-      opacity: 0;
-      animation: none;
+      animation-delay: 0.7s;
+      animation-duration: 3.1s;
     }
 
-    i:nth-child(1) {
-      left: 28%;
-      animation-delay: 0.2s;
+    &--3 {
+      animation-delay: 1.3s;
     }
-
-    i:nth-child(2) {
-      left: 52%;
-      width: 4px;
-      height: 4px;
-      animation-delay: 0.9s;
-      animation-duration: 3.2s;
-    }
-
-    i:nth-child(3) {
-      left: 70%;
-      width: 5px;
-      height: 5px;
-      animation-delay: 1.5s;
-    }
-  }
-
-  &.is-poured &__bubbles i,
-  &:hover &__bubbles i {
-    animation: lt-bubble 2.8s ease-in infinite;
   }
 
   &__meta {
@@ -330,39 +280,33 @@
   }
 }
 
-@keyframes lt-wave {
-  0%,
-  100% {
-    transform: translateX(0) rotate(0deg);
-  }
-  50% {
-    transform: translateX(8%) rotate(1.5deg);
-  }
-}
-
-@keyframes lt-bubble {
+@keyframes lt-bubble-svg {
   0% {
-    transform: translateY(0) scale(0.7);
+    transform: translateY(0);
     opacity: 0;
   }
-  20% {
-    opacity: 0.8;
+  15% {
+    opacity: 0.85;
   }
   100% {
-    transform: translateY(-110px) scale(1);
+    transform: translateY(-48px);
     opacity: 0;
   }
 }
 
 @media (max-width: 575.98px) {
   .lt-tap-card {
-    grid-template-columns: 64px 1fr;
+    grid-template-columns: 68px 1fr;
     gap: 0.95rem;
     padding: 1.1rem 1rem 1.2rem;
 
-    &__glass {
-      width: 56px;
-      height: 132px;
+    &__pint {
+      width: 64px;
+      height: 148px;
+    }
+
+    &__pint-logo {
+      width: 62%;
     }
 
     &__copy {

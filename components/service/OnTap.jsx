@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { onTapContent } from "../../data/onTap";
+
+const PINT_INNER_TOP = 10;
+const PINT_INNER_HEIGHT = 148;
 
 const OnTap = () => {
   const [activeId, setActiveId] = useState(null);
@@ -57,6 +61,10 @@ const OnTap = () => {
               ? Math.min(38, val.body * 0.45)
               : 8;
           const hasAbv = typeof val.abv === "number";
+          const clipId = `lt-pint-clip-${val.id}`;
+          const liquidHeight = (PINT_INNER_HEIGHT * fillLevel) / 100;
+          const liquidY = PINT_INNER_TOP + PINT_INNER_HEIGHT - liquidHeight;
+          const foamY = Math.max(PINT_INNER_TOP + 4, liquidY - 2);
 
           return (
             <div
@@ -86,21 +94,130 @@ const OnTap = () => {
                   }
                 }}
               >
-                <div className="lt-tap-card__glass" aria-hidden="true">
-                  <div
-                    className="lt-tap-card__liquid"
-                    style={{ "--lt-fill": `${fillLevel}%` }}
+                <div className="lt-tap-card__pint" aria-hidden="true">
+                  <svg
+                    className="lt-tap-card__pint-svg"
+                    viewBox="0 0 90 190"
+                    xmlns="http://www.w3.org/2000/svg"
                   >
-                    <span className="lt-tap-card__wave lt-tap-card__wave--1" />
-                    <span className="lt-tap-card__wave lt-tap-card__wave--2" />
-                    <span className="lt-tap-card__foam" />
-                    <span className="lt-tap-card__bubbles">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
+                    <defs>
+                      <clipPath id={clipId}>
+                        <path d="M16 10 C16 10 18 6 45 6 C72 6 74 10 74 10 L66 158 L24 158 Z" />
+                      </clipPath>
+                      <linearGradient
+                        id={`lt-liquid-grad-${val.id}`}
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0%" stopColor="var(--lt-liquid-1)" />
+                        <stop offset="100%" stopColor="var(--lt-liquid-2)" />
+                      </linearGradient>
+                      <linearGradient
+                        id={`lt-glass-shine-${val.id}`}
+                        x1="0"
+                        y1="0"
+                        x2="1"
+                        y2="0"
+                      >
+                        <stop offset="0%" stopColor="rgba(255,255,255,0.38)" />
+                        <stop offset="32%" stopColor="rgba(255,255,255,0)" />
+                        <stop offset="72%" stopColor="rgba(255,255,255,0)" />
+                        <stop
+                          offset="100%"
+                          stopColor="rgba(255,255,255,0.2)"
+                        />
+                      </linearGradient>
+                    </defs>
+
+                    <path
+                      className="lt-tap-card__pint-foot"
+                      d="M22 158 L68 158 L70 176 C70 180 64 184 45 184 C26 184 20 180 20 176 Z"
+                    />
+                    <path
+                      className="lt-tap-card__pint-wall"
+                      d="M16 10 C16 10 18 6 45 6 C72 6 74 10 74 10 L66 158 L24 158 Z"
+                    />
+
+                    <g clipPath={`url(#${clipId})`}>
+                      <rect
+                        className="lt-tap-card__liquid-rect"
+                        x="14"
+                        y={liquidY}
+                        width="62"
+                        height={liquidHeight}
+                        fill={`url(#lt-liquid-grad-${val.id})`}
+                      />
+                      <ellipse
+                        className="lt-tap-card__foam-ellipse"
+                        cx="45"
+                        cy={foamY}
+                        rx="26"
+                        ry={isActive ? 7 : isInView ? 5 : 3.5}
+                        fill="var(--lt-foam)"
+                        opacity={isActive ? 0.95 : isInView ? 0.7 : 0.4}
+                      />
+                      {(isActive || isInView) && (
+                        <>
+                          <circle
+                            className="lt-tap-card__bubble lt-tap-card__bubble--1"
+                            cx="34"
+                            cy={liquidY + liquidHeight * 0.7}
+                            r="2.2"
+                            fill="var(--lt-bubble)"
+                          />
+                          <circle
+                            className="lt-tap-card__bubble lt-tap-card__bubble--2"
+                            cx="48"
+                            cy={liquidY + liquidHeight * 0.55}
+                            r="1.6"
+                            fill="var(--lt-bubble)"
+                          />
+                          <circle
+                            className="lt-tap-card__bubble lt-tap-card__bubble--3"
+                            cx="58"
+                            cy={liquidY + liquidHeight * 0.8}
+                            r="1.9"
+                            fill="var(--lt-bubble)"
+                          />
+                        </>
+                      )}
+                    </g>
+
+                    <path
+                      d="M16 10 C16 10 18 6 45 6 C72 6 74 10 74 10 L66 158 L24 158 Z"
+                      fill={`url(#lt-glass-shine-${val.id})`}
+                      opacity="0.55"
+                    />
+                    <path
+                      className="lt-tap-card__pint-outline"
+                      d="M16 10 C16 10 18 6 45 6 C72 6 74 10 74 10 L66 158 L24 158 Z"
+                      fill="none"
+                    />
+                    <path
+                      className="lt-tap-card__pint-rim"
+                      d="M16 10 C18 5 28 3 45 3 C62 3 72 5 74 10"
+                      fill="none"
+                    />
+                    <ellipse
+                      className="lt-tap-card__pint-foot-edge"
+                      cx="45"
+                      cy="176"
+                      rx="24"
+                      ry="5"
+                    />
+                  </svg>
+
+                  <div className="lt-tap-card__pint-logo">
+                    <Image
+                      src="/assets/img/root/locals-taproom-logo-orange-tree.png"
+                      alt=""
+                      width={220}
+                      height={90}
+                      style={{ width: "100%", height: "auto" }}
+                    />
                   </div>
-                  <div className="lt-tap-card__rim" />
                 </div>
 
                 <div className="lt-tap-card__meta">
