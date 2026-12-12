@@ -263,6 +263,17 @@ const HomeDefault = () => {
                   data-aos-delay="0"
                 >
                   <h2 className="h1 large-heading">On Tap</h2>
+                  <p
+                    className="fz-18"
+                    style={{
+                      maxWidth: "36rem",
+                      marginTop: "1.25rem",
+                      color: "rgba(255, 248, 240, 0.78)",
+                    }}
+                  >
+                    A living pour board — tap a local brew, wine, or cider and
+                    watch the glass fill.
+                  </p>
                 </div>
                 {/* <!--Spacer--> */}
                 <div

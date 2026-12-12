@@ -1,38 +1,132 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { onTapContent } from "../../data/onTap";
 
 const OnTap = () => {
+  const [activeId, setActiveId] = useState(null);
+  const [inViewIds, setInViewIds] = useState(() => new Set());
+  const cardRefs = useRef(new Map());
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInViewIds((prev) => {
+          const next = new Set(prev);
+          entries.forEach((entry) => {
+            const id = Number(entry.target.getAttribute("data-tap-id"));
+            if (entry.isIntersecting) next.add(id);
+          });
+          return next;
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    cardRefs.current.forEach((node) => {
+      if (node) observer.observe(node);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const togglePour = (id) => {
+    setActiveId((current) => (current === id ? null : id));
+  };
+
   return (
-    <div
-      className="row"
-      style={{
-        "--bs-gutter-x": "3.75rem",
-        "--bs-gutter-y": "7.5rem",
-      }}
-    >
-      {onTapContent.map((val, i) => (
-        <div id={`on-tap-${val.anchor}`} className="col-xl-4 col-lg-6" key={i}>
-          {/* <!--Animated Block--> */}
-          <div
-            className="ptf-animated-block"
-            data-aos="fade"
-            data-aos-delay={val.delayAnimation}
-          >
-            {/* <!--Approach Box--> */}
+    <div className="lt-tap-board">
+      <p className="lt-tap-board__hint d-md-none">Tap a pour to fill the glass</p>
+      <p className="lt-tap-board__hint d-none d-md-block">
+        Hover or click a pour to fill the glass
+      </p>
+
+      <div
+        className="row"
+        style={{
+          "--bs-gutter-x": "2.5rem",
+          "--bs-gutter-y": "3.5rem",
+        }}
+      >
+        {onTapContent.map((val) => {
+          const isActive = activeId === val.id;
+          const isInView = inViewIds.has(val.id);
+          const fillLevel = isActive ? val.body : isInView ? Math.min(38, val.body * 0.45) : 8;
+
+          return (
             <div
-              className="ptf-approach-box"
-              style={{
-                "--ptf-title-color": "var(--ptf-color-white)",
-              }}
+              id={`on-tap-${val.anchor}`}
+              className="col-xl-4 col-lg-6"
+              key={val.id}
             >
-              <div className="ptf-approach-box__subtitle">{val.subTitle}</div>
-              <h3 className="ptf-approach-box__title h1">{val.title}</h3>
-              <div className="ptf-approach-box__content">
-                <p>{val.descriptions}</p>
+              <div
+                className={`lt-tap-card lt-tap-card--${val.liquid}${
+                  isActive ? " is-poured" : ""
+                }${isInView ? " is-in-view" : ""}`}
+                data-tap-id={val.id}
+                data-aos="fade"
+                data-aos-delay={val.delayAnimation}
+                ref={(node) => {
+                  if (node) cardRefs.current.set(val.id, node);
+                  else cardRefs.current.delete(val.id);
+                }}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isActive}
+                onClick={() => togglePour(val.id)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    togglePour(val.id);
+                  }
+                }}
+              >
+                <div className="lt-tap-card__glass" aria-hidden="true">
+                  <div
+                    className="lt-tap-card__liquid"
+                    style={{ "--lt-fill": `${fillLevel}%` }}
+                  >
+                    <span className="lt-tap-card__wave lt-tap-card__wave--1" />
+                    <span className="lt-tap-card__wave lt-tap-card__wave--2" />
+                    <span className="lt-tap-card__foam" />
+                    <span className="lt-tap-card__bubbles">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  </div>
+                  <div className="lt-tap-card__rim" />
+                </div>
+
+                <div className="lt-tap-card__meta">
+                  <div className="lt-tap-card__eyebrow">
+                    <span>{val.subTitle}</span>
+                    <span className="lt-tap-card__style">{val.styleLabel}</span>
+                  </div>
+                  <h3 className="lt-tap-card__title">{val.title}</h3>
+
+                  <div className="lt-tap-card__abv" aria-label={`About ${val.abv}% ABV`}>
+                    <div className="lt-tap-card__abv-label">
+                      <span>ABV</span>
+                      <strong>{val.abv.toFixed(1)}%</strong>
+                    </div>
+                    <div className="lt-tap-card__abv-track">
+                      <span
+                        className="lt-tap-card__abv-fill"
+                        style={{
+                          width: isActive || isInView ? `${Math.min(val.abv * 6.2, 100)}%` : "12%",
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <p className="lt-tap-card__copy">{val.descriptions}</p>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      ))}
+          );
+        })}
+      </div>
     </div>
   );
 };
