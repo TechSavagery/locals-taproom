@@ -13,7 +13,7 @@ const socialList = [
   // },
   {
     iconName: "socicon-instagram",
-    link: "https://www.instagram.com/locals.taproom",
+    link: "https://www.instagram.com/localstaproom",
   },
   // {
   //   iconName: "socicon-pinterest",

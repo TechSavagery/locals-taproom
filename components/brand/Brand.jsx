@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 const brandContent = [
   {
@@ -8,6 +9,7 @@ const brandContent = [
     hoverBg: "#F3DF4D",
     imgHeight: "100px",
     imgName: "man-rock",
+    anchor: "man-rock",
     title: "Man Rock",
   },
   {
@@ -15,6 +17,7 @@ const brandContent = [
     hoverBg: "#DF5929",
     imgHeight: "100px",
     imgName: "tdne",
+    anchor: "there-does-not-exist",
     title: "There Does Not Exist",
   },
   {
@@ -22,6 +25,7 @@ const brandContent = [
     hoverBg: "#006B5D",
     imgHeight: "100px",
     imgName: "humdinger",
+    anchor: "humdinger",
     title: "Humdinger",
   },
   {
@@ -29,6 +33,7 @@ const brandContent = [
     hoverBg: "#F3DF4D",
     imgHeight: "100px",
     imgName: "liquid-gravity",
+    anchor: "liquid-gravity",
     title: "Liquid Gravity",
   },
   {
@@ -36,6 +41,7 @@ const brandContent = [
     hoverBg: "#DF5929",
     imgHeight: "100px",
     imgName: "matthews-vineyard",
+    anchor: "matthews-vineyard",
     title: "Matthew's Vineyard",
   },
   {
@@ -43,6 +49,7 @@ const brandContent = [
     hoverBg: "#006B5D",
     imgHeight: "100px",
     imgName: "antigua-brewing",
+    anchor: "antigua-brewing",
     title: "Antigua Brewing Company",
   },
   {
@@ -50,6 +57,7 @@ const brandContent = [
     hoverBg: "#F3DF4D",
     imgHeight: "100px",
     imgName: "kelsea-sea-canyon-vineyards",
+    anchor: "kelsey-sea-canyon",
     title: "Kelsea Sea Canyon Vineyards",
   },
 ];
@@ -72,8 +80,9 @@ const Brand = () => {
             data-aos-delay={item.delayAnimation}
           >
             {/* <!--Partner Box--> */}
-            <div
-              className="ptf-partner-box mx-auto"
+            <Link
+              href={`/#on-tap-${item.anchor}`}
+              className="ptf-partner-box mx-auto d-block text-decoration-none"
               style={{
                 "--ptf-hover-background": item.hoverBg,
                 "--ptf-image-height": item.imgHeight,
@@ -94,7 +103,7 @@ const Brand = () => {
                 />
               </div>
               <h6 className="ptf-partner-box__title">{item.title}</h6>
-            </div>
+            </Link>
           </div>
         </div>
       ))}

@@ -13,7 +13,7 @@ const socialList = [
   },
   {
     iconName: "socicon-instagram",
-    link: "https://www.instagram.com/",
+    link: "https://www.instagram.com/localstaproom",
   },
 ];
 

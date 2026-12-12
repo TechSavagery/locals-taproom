@@ -17,7 +17,7 @@ import Social from "../../social/Social";
 const menuContent = [
   {
     name: "On Tap",
-    page: "#",
+    page: "/#on-tap",
     dropDownItems: [
       {
         name: "Man Rock",
@@ -39,11 +39,19 @@ const menuContent = [
         name: "Matthew's Vineyard",
         routerPath: "/#on-tap-matthews-vineyard",
       },
+      {
+        name: "Antigua Brewing Company",
+        routerPath: "/#on-tap-antigua-brewing",
+      },
+      {
+        name: "Kelsey See Canyon Vineyards",
+        routerPath: "/#on-tap-kelsey-sea-canyon",
+      },
     ],
   },
 ];
 
-const MobileMenu = () => {
+const MobileMenu = ({ onClose }) => {
   let currentPage = "";
   const pathname = usePathname();
   const [toggled, setToggled] = useState(false);
@@ -66,7 +74,12 @@ const MobileMenu = () => {
 
   return (
     <>
-      <div className="ptf-offcanvas-menu__navigation">
+      <div
+        className="ptf-offcanvas-menu__navigation"
+        onClick={(e) => {
+          if (e.target.closest("a")) onClose?.();
+        }}
+      >
         <ProSidebar toggled={toggled}>
           <SidebarContent>
             <Menu className="sidebar-menu_wrapper">

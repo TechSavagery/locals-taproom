@@ -124,7 +124,7 @@ const HeaderHomeDefault = () => {
         </div>
         {/* End .ptf-offcanvas-menu__header */}
 
-        <MobileMenu />
+        <MobileMenu onClose={() => setClick1(false)} />
       </div>
       {/* End sidebar menu */}
     </>

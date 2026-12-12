@@ -77,7 +77,7 @@ const menuContent = [
     name: "On Tap",
     activeClass: "",
     menuClass: "",
-    page: "#on-tap",
+    page: "/#on-tap",
 
     dropDownItems: [
       {
@@ -99,6 +99,14 @@ const menuContent = [
       {
         name: "Matthew's Vineyard",
         routerPath: "/#on-tap-matthews-vineyard",
+      },
+      {
+        name: "Antigua Brewing Company",
+        routerPath: "/#on-tap-antigua-brewing",
+      },
+      {
+        name: "Kelsey See Canyon Vineyards",
+        routerPath: "/#on-tap-kelsey-sea-canyon",
       },
     ],
   },

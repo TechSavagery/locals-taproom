@@ -430,3 +430,11 @@
     background-image: none;
   }
 }
+
+[id^="on-tap-"],
+#our-story,
+#on-tap,
+#amenities,
+#merch {
+  scroll-margin-top: 120px;
+}

@@ -15,7 +15,7 @@ const SocialShare = [
   // },
   {
     iconName: "socicon-instagram",
-    link: "https://www.instagram.com/locals.taproom",
+    link: "https://www.instagram.com/localstaproom",
     iconClass: "instagram",
   },
   // {
