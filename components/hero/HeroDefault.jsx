@@ -21,12 +21,6 @@ const HeroDefault = () => {
           <ImageGridSix />
         </div>
         {/* <!--Animated Block--> */}
-        <div className="ptf-animated-block" data-aos="fade" data-aos-delay="0">
-          <h1 className="fz-130 fz-130--lg fz-90--md">{heroContent.title}</h1>
-        </div>
-        {/* <!--Spacer--> */}
-        <div className="ptf-spacer" style={{ "--ptf-xxl": "0.625rem" }}></div>
-        {/* <!--Animated Block--> */}
         <div
           className="ptf-animated-block"
           data-aos="fade"
@@ -34,7 +28,7 @@ const HeroDefault = () => {
         >
           <p
             className="
-                fz-40
+                fz-60
                 fw-bold
                 lh-1p3
                 text-uppercase
@@ -135,7 +129,7 @@ const HeroDefault = () => {
       </div>
       <div className="col-xl-3 d-none d-xl-block">
         {/* <!--Spacer--> */}
-        <div className="ptf-spacer" style={{ "--ptf-xxl": "3.75rem" }}></div>
+        <div className="ptf-spacer" style={{ "--ptf-xxl": "0" }}></div>
         {/* <!--Animated Block--> */}
         <div
           className="ptf-animated-block"
