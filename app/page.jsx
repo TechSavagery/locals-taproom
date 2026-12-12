@@ -271,8 +271,8 @@ const HomeDefault = () => {
                       color: "rgba(255, 248, 240, 0.78)",
                     }}
                   >
-                    Local partners on our taps — drafts rotate. Tap a glass to
-                    watch it fill.
+                    Local partners on our taps — drafts rotate. Scroll to pour
+                    each glass as it comes into view.
                   </p>
                 </div>
                 {/* <!--Spacer--> */}

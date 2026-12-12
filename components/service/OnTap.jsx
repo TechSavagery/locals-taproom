@@ -4,16 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { onTapContent } from "../../data/onTap";
 
-/** Can-glass inner fill region (matches tumbler merch silhouette). */
-const GLASS_TOP = 28;
-const GLASS_HEIGHT = 138;
+/** Shorter can-glass fill region (merch tumbler proportions). */
+const GLASS_TOP = 22;
+const GLASS_HEIGHT = 108;
 
-/* Straight can walls, subtle inward shoulder, nearly flat base — matches merch tumbler */
+/* Straight can walls, subtle inward shoulder, flat-ish base — shorter aspect */
 const tumblerPath =
-  "M24 28 C24 20 34 14 50 14 C66 14 76 20 76 28 L76 166 Q76 172 70 172 L30 172 Q24 172 24 166 Z";
+  "M22 24 C22 16 32 12 50 12 C68 12 78 16 78 24 L78 128 Q78 134 72 134 L28 134 Q22 134 22 128 Z";
 
 const OnTap = () => {
-  const [activeId, setActiveId] = useState(null);
   const [inViewIds, setInViewIds] = useState(() => new Set());
   const cardRefs = useRef(new Map());
 
@@ -29,7 +28,7 @@ const OnTap = () => {
           return next;
         });
       },
-      { threshold: 0.35 }
+      { threshold: 0.4, rootMargin: "0px 0px -8% 0px" }
     );
 
     cardRefs.current.forEach((node) => {
@@ -39,15 +38,10 @@ const OnTap = () => {
     return () => observer.disconnect();
   }, []);
 
-  const togglePour = (id) => {
-    setActiveId((current) => (current === id ? null : id));
-  };
-
   return (
     <div className="lt-tap-board">
-      <p className="lt-tap-board__hint d-md-none">Tap a pour to fill the glass</p>
-      <p className="lt-tap-board__hint d-none d-md-block">
-        Hover or click a pour to fill the glass
+      <p className="lt-tap-board__hint">
+        Scroll to pour — each partner fills as it comes into view
       </p>
 
       <div
@@ -58,13 +52,8 @@ const OnTap = () => {
         }}
       >
         {onTapContent.map((val) => {
-          const isActive = activeId === val.id;
           const isInView = inViewIds.has(val.id);
-          const fillLevel = isActive
-            ? val.body
-            : isInView
-              ? Math.min(36, val.body * 0.4)
-              : 10;
+          const fillLevel = isInView ? val.body : 10;
           const clipId = `lt-tumbler-clip-${val.id}`;
           const liquidHeight = (GLASS_HEIGHT * fillLevel) / 100;
           const liquidY = GLASS_TOP + GLASS_HEIGHT - liquidHeight;
@@ -80,28 +69,18 @@ const OnTap = () => {
             >
               <div
                 className={`lt-tap-card lt-tap-card--${val.liquid}${
-                  isActive ? " is-poured" : ""
-                }${isInView ? " is-in-view" : ""}`}
+                  isInView ? " is-in-view is-poured" : ""
+                }`}
                 data-tap-id={val.id}
                 ref={(node) => {
                   if (node) cardRefs.current.set(val.id, node);
                   else cardRefs.current.delete(val.id);
                 }}
-                role="button"
-                tabIndex={0}
-                aria-pressed={isActive}
-                onClick={() => togglePour(val.id)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    togglePour(val.id);
-                  }
-                }}
               >
                 <div className="lt-tap-card__tumbler" aria-hidden="true">
                   <svg
                     className="lt-tap-card__tumbler-svg"
-                    viewBox="0 0 100 184"
+                    viewBox="0 0 100 148"
                     xmlns="http://www.w3.org/2000/svg"
                   >
                     <defs>
@@ -150,12 +129,12 @@ const OnTap = () => {
                         className="lt-tap-card__foam-ellipse"
                         cx="50"
                         cy={foamY}
-                        rx="28"
-                        ry={isActive ? 14 : isInView ? 8 : 4}
+                        rx="27"
+                        ry={isInView ? 12 : 4}
                         fill="var(--lt-foam)"
-                        opacity={isActive ? 0.98 : isInView ? 0.75 : 0.45}
+                        opacity={isInView ? 0.98 : 0.45}
                       />
-                      {(isActive || isInView) && (
+                      {isInView && (
                         <>
                           <circle
                             className="lt-tap-card__bubble lt-tap-card__bubble--1"
@@ -194,7 +173,7 @@ const OnTap = () => {
                     />
                     <path
                       className="lt-tap-card__tumbler-rim"
-                      d="M24 28 C26 18 36 15 50 15 C64 15 74 18 76 28"
+                      d="M22 24 C24 16 34 13 50 13 C66 13 76 16 78 24"
                       fill="none"
                     />
                   </svg>
