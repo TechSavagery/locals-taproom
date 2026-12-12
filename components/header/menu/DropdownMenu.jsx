@@ -119,6 +119,14 @@ const menuContent = [
     dropDownItems: [],
   },
   {
+    name: "On Deck",
+    activeClass: "",
+    menuClass: "",
+    page: "/#on-deck",
+
+    dropDownItems: [],
+  },
+  {
     name: "Merch",
     activeClass: "",
     menuClass: "",

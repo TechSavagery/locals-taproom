@@ -117,6 +117,10 @@ const MobileMenu = ({ onClose }) => {
               </MenuItem>
               <MenuItem className="">
                 {" "}
+                <a href="/#on-deck">On Deck</a>
+              </MenuItem>
+              <MenuItem className="">
+                {" "}
                 <a href="/#merch">Merch</a>
               </MenuItem>
               <MenuItem className="">
