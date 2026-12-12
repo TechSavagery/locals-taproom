@@ -150,56 +150,6 @@ const HomeDefault = () => {
               ></div>
             </section>
 
-            {/*=============================================
-                Start Vinyl / On Deck Section
-              ============================================== */}
-            <section className="record-shelf-section">
-              <div
-                id="on-deck"
-                className="ptf-spacer"
-                style={{ "--ptf-xxl": "8.75rem", "--ptf-md": "5rem" }}
-              ></div>
-              <div className="container-xxl">
-                <div className="row justify-content-center">
-                  <div className="col-lg-8 text-center">
-                    <div
-                      className="ptf-animated-block"
-                      data-aos="fade"
-                      data-aos-delay="0"
-                    >
-                      <h2 className="h1 large-heading record-shelf-section__heading">
-                        On Deck
-                      </h2>
-                      <div
-                        className="ptf-spacer"
-                        style={{ "--ptf-xxl": "1.5rem" }}
-                      ></div>
-                      <p className="fz-18 mb-0 record-shelf-section__lede">
-                        We play records here. Flip through the crate, pull a
-                        sleeve to center, and watch the vinyl slide out —
-                        request a favorite when you&apos;re in.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div
-                  className="ptf-spacer"
-                  style={{ "--ptf-xxl": "4.5rem", "--ptf-md": "3rem" }}
-                ></div>
-                <div
-                  className="ptf-animated-block"
-                  data-aos="fade"
-                  data-aos-delay="100"
-                >
-                  <RecordShelf />
-                </div>
-              </div>
-              <div
-                className="ptf-spacer"
-                style={{ "--ptf-xxl": "8.75rem", "--ptf-md": "5rem" }}
-              ></div>
-            </section>
-
             <section>
               {/* <!--Spacer--> */}
               <div
@@ -327,6 +277,56 @@ const HomeDefault = () => {
               <div
                 className="ptf-spacer"
                 style={{ "--ptf-xxl": "10rem", "--ptf-md": "5rem" }}
+              ></div>
+            </section>
+
+            {/*=============================================
+                Start Vinyl / On Deck Section
+              ============================================== */}
+            <section className="record-shelf-section">
+              <div
+                id="on-deck"
+                className="ptf-spacer"
+                style={{ "--ptf-xxl": "8.75rem", "--ptf-md": "5rem" }}
+              ></div>
+              <div className="container-xxl">
+                <div className="row justify-content-center">
+                  <div className="col-lg-8 text-center">
+                    <div
+                      className="ptf-animated-block"
+                      data-aos="fade"
+                      data-aos-delay="0"
+                    >
+                      <h2 className="h1 large-heading record-shelf-section__heading">
+                        On Deck
+                      </h2>
+                      <div
+                        className="ptf-spacer"
+                        style={{ "--ptf-xxl": "1.5rem" }}
+                      ></div>
+                      <p className="fz-18 mb-0 record-shelf-section__lede">
+                        We play records here. Flip through the crate, pull a
+                        sleeve to center, and watch the vinyl slide out —
+                        request a favorite when you&apos;re in.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className="ptf-spacer"
+                  style={{ "--ptf-xxl": "4.5rem", "--ptf-md": "3rem" }}
+                ></div>
+                <div
+                  className="ptf-animated-block"
+                  data-aos="fade"
+                  data-aos-delay="100"
+                >
+                  <RecordShelf />
+                </div>
+              </div>
+              <div
+                className="ptf-spacer"
+                style={{ "--ptf-xxl": "8.75rem", "--ptf-md": "5rem" }}
               ></div>
             </section>
 

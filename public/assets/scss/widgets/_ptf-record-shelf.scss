@@ -36,7 +36,15 @@
   --sleeve-size: clamp(11.5rem, 28vw, 17.5rem);
   --rail-height: calc(var(--sleeve-size) * 1.45);
   --vinyl-shift: calc(var(--sleeve-size) * 0.62);
+  --cover-gap: clamp(4.75rem, 11vw, 7.25rem);
   position: relative;
+
+  @media (min-width: 992px) {
+    --sleeve-size: clamp(20rem, 26vw, 26rem);
+    --rail-height: calc(var(--sleeve-size) * 1.5);
+    --vinyl-shift: calc(var(--sleeve-size) * 0.68);
+    --cover-gap: clamp(7.5rem, 12vw, 10.5rem);
+  }
 }
 
 .record-shelf__stage {
@@ -53,7 +61,7 @@
 
 .record-shelf__rail {
   position: relative;
-  width: min(100%, 58rem);
+  width: min(100%, 72rem);
   height: var(--rail-height);
   margin: 0 auto;
   overflow: visible;
@@ -113,7 +121,7 @@
   cursor: pointer;
   transform-style: preserve-3d;
   transform: translate3d(
-      calc(-50% + (var(--offset) * clamp(4.75rem, 11vw, 7.25rem))),
+      calc(-50% + (var(--offset) * var(--cover-gap))),
       -50%,
       calc(var(--offset) * -80px)
     )
@@ -404,6 +412,7 @@
 @media (max-width: 991px) {
   .record-shelf {
     --sleeve-size: clamp(10rem, 34vw, 14rem);
+    --cover-gap: clamp(3.5rem, 14vw, 5.5rem);
   }
 
   .record-shelf__nav {
@@ -414,7 +423,7 @@
 
   .record-sleeve {
     transform: translate3d(
-        calc(-50% + (var(--offset) * clamp(3.5rem, 14vw, 5.5rem))),
+        calc(-50% + (var(--offset) * var(--cover-gap))),
         -50%,
         calc(var(--offset) * -60px)
       )
@@ -427,6 +436,7 @@
   .record-shelf {
     --sleeve-size: 11.25rem;
     --vinyl-shift: 4.75rem;
+    --cover-gap: 3.15rem;
   }
 
   .record-shelf__tracks {
@@ -435,7 +445,7 @@
 
   .record-sleeve {
     transform: translate3d(
-        calc(-50% + (var(--offset) * 3.15rem)),
+        calc(-50% + (var(--offset) * var(--cover-gap))),
         -50%,
         calc(var(--offset) * -40px)
       )
