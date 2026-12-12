@@ -54,7 +54,11 @@ const structuredData = {
   hasMenu: onTapContent.map((item) => ({
     "@type": "MenuItem",
     name: item.title.trim(),
-    description: `${item.styleLabel} by ${item.brewery} · ${item.abv}% ABV`,
+    description: item.featuredPour
+      ? `${item.styleLabel} · ${item.featuredPour}${
+          typeof item.abv === "number" ? ` · ${item.abv}% ABV` : ""
+        }`
+      : item.styleLabel,
     url: `${SITE_URL}/#on-tap-${item.anchor}`,
   })),
 };
@@ -271,8 +275,8 @@ const HomeDefault = () => {
                       color: "rgba(255, 248, 240, 0.78)",
                     }}
                   >
-                    Recent pours logged at Locals (taps rotate). Tap a glass to
-                    watch it fill — ABVs from brewery / Untappd listings.
+                    Local partners Locals pours from — drafts rotate, so ask the
+                    bar what’s up. Tap a glass to watch it fill.
                   </p>
                 </div>
                 {/* <!--Spacer--> */}

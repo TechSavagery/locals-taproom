@@ -56,6 +56,7 @@ const OnTap = () => {
             : isInView
               ? Math.min(38, val.body * 0.45)
               : 8;
+          const hasAbv = typeof val.abv === "number";
 
           return (
             <div
@@ -108,28 +109,50 @@ const OnTap = () => {
                     <span className="lt-tap-card__style">{val.styleLabel}</span>
                   </div>
                   <h3 className="lt-tap-card__title">{val.title}</h3>
-                  <p className="lt-tap-card__brewery">{val.brewery}</p>
+                  {val.featuredPour ? (
+                    <p className="lt-tap-card__brewery">
+                      Featured: {val.featuredPour}
+                      {val.featuredStyle ? ` · ${val.featuredStyle}` : ""}
+                    </p>
+                  ) : null}
 
-                  <div
-                    className="lt-tap-card__abv"
-                    aria-label={`${val.abv}% ABV`}
-                  >
-                    <div className="lt-tap-card__abv-label">
-                      <span>ABV</span>
-                      <strong>{val.abv.toFixed(1)}%</strong>
+                  {hasAbv ? (
+                    <div
+                      className="lt-tap-card__abv"
+                      aria-label={`${val.abv}% ABV`}
+                    >
+                      <div className="lt-tap-card__abv-label">
+                        <span>ABV</span>
+                        <strong>{val.abv.toFixed(1)}%</strong>
+                      </div>
+                      <div className="lt-tap-card__abv-track">
+                        <span
+                          className="lt-tap-card__abv-fill"
+                          style={{
+                            width:
+                              isActive || isInView
+                                ? `${Math.min(val.abv * 12, 100)}%`
+                                : "12%",
+                          }}
+                        />
+                      </div>
                     </div>
-                    <div className="lt-tap-card__abv-track">
-                      <span
-                        className="lt-tap-card__abv-fill"
-                        style={{
-                          width:
-                            isActive || isInView
-                              ? `${Math.min(val.abv * 10.5, 100)}%`
-                              : "12%",
-                        }}
-                      />
+                  ) : (
+                    <div className="lt-tap-card__abv lt-tap-card__abv--rotating">
+                      <div className="lt-tap-card__abv-label">
+                        <span>On tap</span>
+                        <strong>Ask the bar</strong>
+                      </div>
+                      <div className="lt-tap-card__abv-track">
+                        <span
+                          className="lt-tap-card__abv-fill"
+                          style={{
+                            width: isActive || isInView ? `${val.body}%` : "12%",
+                          }}
+                        />
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   <p className="lt-tap-card__copy">{val.descriptions}</p>
                   {val.source ? (
