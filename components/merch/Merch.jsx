@@ -1,8 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-
 import { merchContent } from "../../data/merch";
 
 const Merch = () => {
@@ -19,7 +17,7 @@ const Merch = () => {
                   height={1200}
                   style={{ width: "100%", height: "750px" }}
                   src={val.img}
-                  alt="blog"
+                  alt={val.title}
                   loading="lazy"
                 />
                 <div className="ptf-post__media__content">
@@ -33,7 +31,7 @@ const Merch = () => {
                 <header className="ptf-post__header">
                   <div className="ptf-post__meta"></div>
                   <h3 className="ptf-post__title">
-                    <Link href={`/blog/${val.id}`}>{val.title}</Link>
+                    {val.title}
                   </h3>
                 </header>
                 <div className="ptf-post__excerpt">

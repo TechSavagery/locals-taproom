@@ -21,7 +21,7 @@ const ImageGridFour = ({ img }) => {
                 height={1200}
                 style={{ width: "100%", height: "100%" }}
                 src="/assets/img/locals-our-story-3.jpg"
-                alt="service"
+                alt="Locals Taproom interior in Avila Beach"
                 role="button"
                 ref={ref}
                 onClick={open}

@@ -11,42 +11,42 @@ const linkList = [
   },
   {
     itemName: "Our Story",
-    link: "/",
+    link: "/#our-story",
   },
   {
     itemName: "On Tap",
-    link: "/",
+    link: "/#on-tap",
   },
   {
     itemName: "Merch",
-    link: "/",
+    link: "/#merch",
   },
   {
-    itemName: "Contact US",
-    link: "/",
+    itemName: "Contact Us",
+    link: "mailto:info@localstaproomavila.com",
   },
 ];
 
 const Product = [
   {
     itemName: "Man Rock",
-    link: "/",
+    link: "/#on-tap-man-rock",
   },
   {
     itemName: "There Does Not Exist",
-    link: "/",
+    link: "/#on-tap-there-does-not-exist",
   },
   {
     itemName: "Humdinger",
-    link: "/",
+    link: "/#on-tap-humdinger",
   },
   {
     itemName: "Liquid Gravity",
-    link: "/",
+    link: "/#on-tap-liquid-gravity",
   },
   {
-    itemName: "Matthew's Vineard",
-    link: "/",
+    itemName: "Matthew's Vineyard",
+    link: "/#on-tap-matthews-vineyard",
   },
 ];
 
