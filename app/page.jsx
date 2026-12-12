@@ -263,22 +263,11 @@ const HomeDefault = () => {
                   data-aos-delay="0"
                 >
                   <h2 className="h1 large-heading">On Tap</h2>
-                  <p
-                    className="fz-18"
-                    style={{
-                      maxWidth: "36rem",
-                      marginTop: "1.25rem",
-                      color: "rgba(255, 248, 240, 0.78)",
-                    }}
-                  >
-                    Local partners on our taps — drafts rotate. Scroll to pour
-                    each glass as it comes into view.
-                  </p>
                 </div>
                 {/* <!--Spacer--> */}
                 <div
                   className="ptf-spacer"
-                  style={{ "--ptf-xxl": "7.5rem", "--ptf-md": " 3.75rem" }}
+                  style={{ "--ptf-xxl": "4rem", "--ptf-md": "2.5rem" }}
                 ></div>
                 <OnTap />
               </div>

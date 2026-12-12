@@ -18,10 +18,11 @@
 }
 
 .lt-tap-card {
-  --lt-liquid-1: #c47a2c;
-  --lt-liquid-2: #8a3f12;
-  --lt-foam: rgba(255, 250, 240, 0.96);
-  --lt-bubble: rgba(255, 236, 200, 0.55);
+  --lt-liquid-1: #f0c56a;
+  --lt-liquid-2: #d8923a;
+  --lt-liquid-3: #9a5518;
+  --lt-foam: #fff8ee;
+  --lt-bubble: rgba(255, 245, 220, 0.55);
 
   position: relative;
   display: grid;
@@ -54,51 +55,59 @@
   }
 
   &--amber {
-    --lt-liquid-1: #e8b45a;
-    --lt-liquid-2: #c07828;
+    --lt-liquid-1: #f2c76a;
+    --lt-liquid-2: #e09a3a;
+    --lt-liquid-3: #a85f18;
   }
 
   &--copper {
-    --lt-liquid-1: #d87a3a;
-    --lt-liquid-2: #7a2f10;
+    --lt-liquid-1: #e08a45;
+    --lt-liquid-2: #b85a22;
+    --lt-liquid-3: #6e2c0e;
   }
 
   &--gold {
-    --lt-liquid-1: #efc56a;
-    --lt-liquid-2: #c9962e;
+    --lt-liquid-1: #f5d78a;
+    --lt-liquid-2: #e0b045;
+    --lt-liquid-3: #b07a1c;
   }
 
   &--mahogany {
-    --lt-liquid-1: #8b4a24;
-    --lt-liquid-2: #3d1a0c;
-    --lt-foam: rgba(232, 214, 186, 0.78);
+    --lt-liquid-1: #a45a2e;
+    --lt-liquid-2: #6e3214;
+    --lt-liquid-3: #3a1608;
+    --lt-foam: #efe2cf;
   }
 
   &--honey {
-    --lt-liquid-1: #e0b04a;
-    --lt-liquid-2: #a87820;
+    --lt-liquid-1: #efc65a;
+    --lt-liquid-2: #d09a28;
+    --lt-liquid-3: #8f5f12;
   }
 
   &--wine {
-    --lt-liquid-1: #9b2d45;
-    --lt-liquid-2: #4a1020;
-    --lt-foam: rgba(255, 214, 220, 0.35);
-    --lt-bubble: rgba(255, 190, 205, 0.35);
+    --lt-liquid-1: #b04058;
+    --lt-liquid-2: #7a2038;
+    --lt-liquid-3: #3c0e1c;
+    --lt-foam: rgba(255, 220, 228, 0.55);
+    --lt-bubble: rgba(255, 190, 205, 0.4);
   }
 
   &--cider {
-    --lt-liquid-1: #d6c15a;
-    --lt-liquid-2: #7f9a3a;
-    --lt-foam: rgba(255, 250, 230, 0.85);
+    --lt-liquid-1: #e4d06a;
+    --lt-liquid-2: #b8a83a;
+    --lt-liquid-3: #6f8a28;
+    --lt-foam: #fffaee;
   }
 
-  /* Merch tumbler / can glass — shorter proportions */
+  /* Merch can tumbler — realistic glass + logo clipped inside */
   &__tumbler {
     position: relative;
-    width: 86px;
-    height: 128px;
+    width: 90px;
+    height: 134px;
     margin-top: 0.1rem;
     flex-shrink: 0;
+    overflow: hidden;
   }
 
   &__tumbler-svg {
@@ -106,34 +115,20 @@
     width: 100%;
     height: 100%;
     overflow: visible;
-    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.22));
-  }
-
-  &__tumbler-wall {
-    fill: rgba(255, 255, 255, 0.07);
-  }
-
-  &__tumbler-outline {
-    stroke: var(--lt-glass-edge);
-    stroke-width: 2.1;
-  }
-
-  &__tumbler-rim {
-    stroke: rgba(255, 255, 255, 0.72);
-    stroke-width: 2.4;
-    stroke-linecap: round;
   }
 
   &__tumbler-logo {
     position: absolute;
     left: 50%;
-    top: 46%;
-    width: 68%;
+    top: 48%;
+    width: 48%;
+    max-width: 44px;
     transform: translate(-50%, -50%);
-    opacity: 0.9;
+    opacity: 0.92;
     pointer-events: none;
+    overflow: hidden;
     /* Match merch tumbler print: black Locals mark */
-    filter: brightness(0) drop-shadow(0 1px 1px rgba(255, 255, 255, 0.15));
+    filter: brightness(0) contrast(1.05);
   }
 
   &__liquid-rect {
@@ -224,17 +219,18 @@
 
 @media (max-width: 575.98px) {
   .lt-tap-card {
-    grid-template-columns: 76px 1fr;
+    grid-template-columns: 80px 1fr;
     gap: 0.95rem;
     padding: 1.1rem 1rem 1.2rem;
 
     &__tumbler {
-      width: 72px;
-      height: 110px;
+      width: 76px;
+      height: 114px;
     }
 
     &__tumbler-logo {
-      width: 70%;
+      width: 46%;
+      max-width: 36px;
     }
 
     &__copy {
