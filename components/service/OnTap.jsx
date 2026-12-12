@@ -108,10 +108,11 @@ const OnTap = () => {
                     <span className="lt-tap-card__style">{val.styleLabel}</span>
                   </div>
                   <h3 className="lt-tap-card__title">{val.title}</h3>
+                  <p className="lt-tap-card__brewery">{val.brewery}</p>
 
                   <div
                     className="lt-tap-card__abv"
-                    aria-label={`About ${val.abv}% ABV`}
+                    aria-label={`${val.abv}% ABV`}
                   >
                     <div className="lt-tap-card__abv-label">
                       <span>ABV</span>
@@ -123,7 +124,7 @@ const OnTap = () => {
                         style={{
                           width:
                             isActive || isInView
-                              ? `${Math.min(val.abv * 6.2, 100)}%`
+                              ? `${Math.min(val.abv * 10.5, 100)}%`
                               : "12%",
                         }}
                       />
@@ -131,6 +132,9 @@ const OnTap = () => {
                   </div>
 
                   <p className="lt-tap-card__copy">{val.descriptions}</p>
+                  {val.source ? (
+                    <p className="lt-tap-card__source">{val.source}</p>
+                  ) : null}
                 </div>
               </div>
             </div>

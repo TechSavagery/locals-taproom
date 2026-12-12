@@ -263,8 +263,23 @@
     line-height: 1.15;
   }
 
+  &__brewery {
+    margin: 0.35rem 0 0;
+    color: var(--lt-muted);
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+  }
+
   &__abv {
     margin-top: 0.95rem;
+  }
+
+  &__source {
+    margin: 0.75rem 0 0;
+    color: rgba(255, 248, 240, 0.5);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
   }
 
   &__abv-label {

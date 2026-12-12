@@ -6,7 +6,10 @@ export const dynamic = "force-static";
 
 export function GET() {
   const onTap = onTapContent
-    .map((item) => `- ${item.title.trim()} (${item.subTitle.toLowerCase()}): ${SITE_URL}/#on-tap-${item.anchor}`)
+    .map(
+      (item) =>
+        `- ${item.title.trim()} — ${item.brewery}, ${item.styleLabel}, ${item.abv}% ABV (${item.subTitle.toLowerCase()}): ${SITE_URL}/#on-tap-${item.anchor}`
+    )
     .join("\n");
   const merch = merchContent.map((item) => `- ${item.title}`).join("\n");
 
