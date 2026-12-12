@@ -211,10 +211,10 @@ const OnTap = () => {
 
                   <div className="lt-tap-card__pint-logo">
                     <Image
-                      src="/assets/img/root/locals-taproom-logo-orange-tree.png"
+                      src="/assets/img/root/locals-taproom-logo-glass.png"
                       alt=""
                       width={220}
-                      height={90}
+                      height={76}
                       style={{ width: "100%", height: "auto" }}
                     />
                   </div>
