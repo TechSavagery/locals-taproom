@@ -8,8 +8,9 @@ import { onTapContent } from "../../data/onTap";
 const GLASS_TOP = 28;
 const GLASS_HEIGHT = 138;
 
+/* Straight can walls, subtle inward shoulder, nearly flat base — matches merch tumbler */
 const tumblerPath =
-  "M22 32 C22 18 32 12 50 12 C68 12 78 18 78 32 L78 160 C78 168 70 172 50 172 C30 172 22 168 22 160 Z";
+  "M24 28 C24 20 34 14 50 14 C66 14 76 20 76 28 L76 166 Q76 172 70 172 L30 172 Q24 172 24 166 Z";
 
 const OnTap = () => {
   const [activeId, setActiveId] = useState(null);
@@ -193,7 +194,7 @@ const OnTap = () => {
                     />
                     <path
                       className="lt-tap-card__tumbler-rim"
-                      d="M22 32 C24 20 34 14 50 14 C66 14 76 20 78 32"
+                      d="M24 28 C26 18 36 15 50 15 C64 15 74 18 76 28"
                       fill="none"
                     />
                   </svg>
