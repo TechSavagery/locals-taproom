@@ -19,17 +19,35 @@ const ScrollToTop = dynamic(() => import("../components/ScrollToTop"), {
   ssr: false,
 });
 
+function hasFinePointer() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(pointer: fine)").matches;
+}
+
 export default function RootLayout({ children }) {
   const [showCursor, setShowCursor] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
   useEffect(() => {
     AOS.init({
       duration: 1200,
     });
 
-    if (typeof window !== "undefined") {
-      setShowCursor(true);
+    setMounted(true);
+    setShowCursor(hasFinePointer());
+
+    const mediaQuery = window.matchMedia("(pointer: fine)");
+    const onPointerChange = (event) => setShowCursor(event.matches);
+
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener("change", onPointerChange);
+      return () => mediaQuery.removeEventListener("change", onPointerChange);
     }
+
+    mediaQuery.addListener(onPointerChange);
+    return () => mediaQuery.removeListener(onPointerChange);
   }, []);
+
   return (
     <html suppressHydrationWarning={true} className="html" lang="en">
       <head>
@@ -50,7 +68,7 @@ export default function RootLayout({ children }) {
             outerScale={1.2}
           />
         )}
-        {showCursor && <ScrollToTop />} <Analytics />
+        {mounted && <ScrollToTop />} <Analytics />
       </body>
     </html>
   );
