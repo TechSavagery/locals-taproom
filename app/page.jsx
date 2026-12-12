@@ -15,14 +15,57 @@ import Testimonial from "../components/testimonial/Testimonial";
 import Image from "next/image";
 import OnTap from "@/components/service/OnTap";
 import ImageGridFour from "../components/image-grid/ImageGridFour";
+import OurStory from "../components/story/OurStory";
+import { onTapContent } from "../data/onTap";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, CONTACT, INSTAGRAM_URL } from "../lib/site";
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Locals Taproom || Avila Beach, CA",
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Locals Taproom || Avila Beach, CA",
+    description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    type: "website",
+  },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BarOrPub",
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  telephone: CONTACT.phone,
+  email: CONTACT.email,
+  sameAs: [INSTAGRAM_URL],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: CONTACT.street,
+    addressLocality: CONTACT.locality,
+    addressRegion: CONTACT.region,
+    postalCode: CONTACT.postalCode,
+    addressCountry: CONTACT.country,
+  },
+  hasMenu: onTapContent.map((item) => ({
+    "@type": "MenuItem",
+    name: item.title.trim(),
+    description: item.subTitle.toLowerCase(),
+    url: `${SITE_URL}/#on-tap-${item.anchor}`,
+  })),
 };
 
 const HomeDefault = () => {
   return (
     <div className="ptf-site-wrapper animsition  ptf-is--home-default">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       {/* End Page SEO Content */}
 
       <HeaderHomeDefault />
@@ -127,64 +170,7 @@ const HomeDefault = () => {
                         className="ptf-spacer"
                         style={{ "--ptf-xxl": "2.5rem" }}
                       ></div>
-                      <p className="fz-18">
-                        Welcome to Locals Taproom, where the spirit of community
-                        thrives, and the love for local craft is poured into
-                        every glass. Nestled in the charming seaside town of
-                        Avila Beach, our tavern is not just a bar; it's a
-                        vibrant hub created by and for the people who call this
-                        coastal haven home.
-                      </p>
-                      <p className="fz-18">
-                        Meet the minds behind Locals Taproom – two proud San
-                        Luis Obispo locals deeply rooted in the fabric of this
-                        community. With years of shared memories and a passion
-                        for fostering local connections, they embarked on a
-                        journey to bring something special to their fellow
-                        residents.
-                      </p>
-                      <p className="fz-18">
-                        At Locals Taproom, we take pride in showcasing the rich
-                        diversity of the local craft beer scene. Our taps
-                        feature a rotating selection of brews from nearby
-                        microbreweries, ensuring that our patrons experience the
-                        best flavors that the region has to offer. By doing so,
-                        we not only cater to our loyal regulars but also act as
-                        ambassadors for the local craft beer industry, inviting
-                        tourists to savor the unique tastes of our coastal
-                        community. But our commitment doesn't stop there. We've
-                        also uncorked the finest local wines to add to your
-                        experience. Our menu is a celebration of the region's
-                        flavors, a testament to the incredible talent found in
-                        our own backyard.
-                      </p>
-                      <p className="fz-18">
-                        Step into Locals Taproom, and you'll be transported to a
-                        time where the surf was king, and the vibes were pure
-                        70s and 80s retro cool. The aesthetic is a nod to the
-                        golden era of surfing, with every detail carefully
-                        curated to evoke a sense of nostalgia and laid-back joy.
-                        Vinyl spins on the turntable, setting the soundtrack for
-                        your evening. And here's the best part – you get to
-                        choose the music from our extensive record collection,
-                        making every visit a personalized trip down memory lane.
-                      </p>
-                      <p className="fz-18">
-                        But Locals Taproom isn't just about good drinks and good
-                        tunes; it's about fostering a sense of community and
-                        collaboration. We believe in the power of local talent
-                        and aim to be a platform for artists, musicians, beer
-                        makers, and small businesses to shine. From art exhibits
-                        to live performances, we're dedicated to supporting the
-                        growth of our community, creating a space where
-                        connections are forged, and creativity flourishes. Join
-                        us at Locals Taproom, where every sip tells a story,
-                        every beat sets the rhythm, and every face is a familiar
-                        one. We're not just a tavern; we're a gathering place
-                        for friends, neighbors, and kindred spirits. Cheers to
-                        the locals, the visitors, and the shared moments that
-                        make our community truly special.
-                      </p>
+                      <OurStory />
                     </div>
                     {/* <!--Spacer--> */}
                     <div
