@@ -54,11 +54,7 @@ const structuredData = {
   hasMenu: onTapContent.map((item) => ({
     "@type": "MenuItem",
     name: item.title.trim(),
-    description: item.featuredPour
-      ? `${item.styleLabel} · ${item.featuredPour}${
-          typeof item.abv === "number" ? ` · ${item.abv}% ABV` : ""
-        }`
-      : item.styleLabel,
+    description: `${item.subTitle}: ${item.styleLabel}`,
     url: `${SITE_URL}/#on-tap-${item.anchor}`,
   })),
 };
@@ -275,8 +271,8 @@ const HomeDefault = () => {
                       color: "rgba(255, 248, 240, 0.78)",
                     }}
                   >
-                    Local partners Locals pours from — drafts rotate, so ask the
-                    bar what’s up. Tap a glass to watch it fill.
+                    Local partners on our taps — drafts rotate. Tap a glass to
+                    watch it fill.
                   </p>
                 </div>
                 {/* <!--Spacer--> */}
