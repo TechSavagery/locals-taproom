@@ -108,6 +108,16 @@ const HeaderDefault = () => {
         }
       >
         <div className="ptf-offcanvas-menu__header">
+          <Link className="ptf-offcanvas-menu__logo" href="/">
+            <Image
+              width={151}
+              height={146}
+              style={{ objectFit: "contain" }}
+              src="/assets/img/root/locals-logo-dark.png"
+              alt="logo"
+              loading="lazy"
+            />
+          </Link>
           <div className="ptf-language-switcher">
             <a className="is-active" href="#">
               Eng
