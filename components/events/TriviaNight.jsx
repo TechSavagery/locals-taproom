@@ -2,7 +2,11 @@ import { INSTAGRAM_URL } from "../../lib/site";
 
 const TriviaNight = () => {
   return (
-    <section className="ptf-trivia" aria-labelledby="trivia-night-title">
+    <section
+      id="trivia"
+      className="ptf-trivia"
+      aria-labelledby="trivia-night-title"
+    >
       <div className="ptf-trivia__marquee" aria-hidden="true">
         <div className="ptf-trivia__marquee-track">
           {Array.from({ length: 16 }).map((_, i) => (
@@ -35,7 +39,7 @@ const TriviaNight = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Follow for team details
+              Check IG for more info
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
@@ -69,7 +73,7 @@ const TriviaNight = () => {
               </dl>
               <div className="ptf-trivia__ticket-bottom">
                 <span>Round 01</span>
-                <span className="ptf-trivia__stamp">Locals Only</span>
+                <span className="ptf-trivia__stamp">Guests Welcome</span>
               </div>
             </div>
           </div>

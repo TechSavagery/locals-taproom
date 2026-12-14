@@ -97,8 +97,6 @@ const HomeDefault = () => {
               ></div>
             </section>
 
-            <TriviaNight />
-
             {/*=============================================
                 Start Service Section
               ============================================== */}
@@ -282,6 +280,8 @@ const HomeDefault = () => {
                 style={{ "--ptf-xxl": "10rem", "--ptf-md": "5rem" }}
               ></div>
             </section>
+
+            <TriviaNight />
 
             {/*=============================================
                 Start Vinyl / On Deck Section
