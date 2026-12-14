@@ -31,3 +31,76 @@
 	}
 
 }
+
+.ptf-beer-glass {
+	width: 100%;
+	max-width: px2rem(420px);
+	margin: 0 auto;
+
+	&__svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+	}
+
+	&__sway {
+		transform-origin: 50% 100%;
+		animation: ptf-beer-glass-sway 3.6s ease-in-out infinite;
+	}
+
+	&__body {
+		fill: rgba(255, 255, 255, 0.55);
+		stroke: var(--ptf-color-black);
+		stroke-width: 6;
+		stroke-linejoin: round;
+	}
+
+	&__rim {
+		fill: #fff;
+		stroke: var(--ptf-color-black);
+		stroke-width: 6;
+	}
+
+	&__shine {
+		fill: rgba(255, 255, 255, 0.9);
+	}
+
+	&__logo {
+		transform-origin: 150px 214px;
+		animation: ptf-beer-glass-logo 2.8s ease-in-out infinite;
+	}
+
+	&__sparkles circle {
+		fill: var(--ptf-accent-1);
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: ptf-beer-glass-sparkle 2.4s ease-in-out infinite;
+
+		&:nth-child(2) { animation-delay: 0.8s; }
+		&:nth-child(3) { animation-delay: 1.6s; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&__sway,
+		&__logo,
+		&__sparkles circle {
+			animation: none;
+		}
+	}
+}
+
+@keyframes ptf-beer-glass-sway {
+	0%, 100% { transform: rotate(-3deg); }
+	50% { transform: rotate(3deg); }
+}
+
+@keyframes ptf-beer-glass-logo {
+	0%, 100% { transform: translateY(0) rotate(-2deg); }
+	50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+@keyframes ptf-beer-glass-sparkle {
+	0%, 100% { opacity: 0.2; transform: scale(0.6); }
+	50% { opacity: 1; transform: scale(1.2); }
+}

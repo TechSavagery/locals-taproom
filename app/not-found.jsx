@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import HeaderHomeDefault from "../components/header/HeaderHomeDefault";
 import CopyRight from "../components/footer/copyright/CopyRight";
 import Footer from "../components/footer/Footer";
+import BeerGlass404 from "../components/404/BeerGlass404";
 
 export const metadata = {
   title: "Not Found || Moonex Portfolio and Agency NextJS Template",
@@ -31,14 +31,7 @@ const NotFound = () => {
                     data-aos="fade"
                     data-aos-delay="300"
                   >
-                    <Image
-                      width={1200}
-                      height={1200}
-                      style={{ width: "100%", height: "100%" }}
-                      src="/assets/img/root/404-robot.png"
-                      alt="robot"
-                      loading="lazy"
-                    />
+                    <BeerGlass404 />
                   </div>
                   {/* <!--Spacer--> */}
                   <div
