@@ -99,6 +99,10 @@
 		color: rgba(255, 245, 235, 0.82);
 	}
 
+	.ptf-trivia__copy &__lede {
+		margin-bottom: px2rem(48px);
+	}
+
 	&__cta {
 		display: inline-flex;
 		align-items: center;
