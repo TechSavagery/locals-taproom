@@ -32,8 +32,20 @@
     align-items: center;
     justify-content: space-between;
 
+    .ptf-offcanvas-menu__logo {
+      display: block;
+      width: px2rem(120px);
+      flex-shrink: 0;
+
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+
     .ptf-language-switcher {
       display: flex;
+      margin-left: auto;
 
       a {
         text-transform: uppercase;
