@@ -4,10 +4,26 @@
 .ptf-trivia {
 	position: relative;
 	overflow: hidden;
-	padding: px2rem(120px) 0 px2rem(140px);
+	margin-top: -1px;
+	padding: px2rem(176px) 0 px2rem(140px);
 	background:
-		radial-gradient(circle at 85% 15%, rgba(223, 89, 41, 0.35), transparent 45%),
-		radial-gradient(circle at 5% 90%, rgba(0, 107, 93, 0.5), transparent 50%),
+		linear-gradient(
+			180deg,
+			var(--ptf-accent-1) 0,
+			var(--ptf-accent-1) 56px,
+			rgba(196, 74, 34, 0.92) 88px,
+			rgba(92, 42, 28, 0.72) 132px,
+			rgba(18, 18, 18, 0.78) 188px,
+			rgba(18, 18, 18, 0.38) 250px,
+			rgba(18, 18, 18, 0) 320px
+		),
+		linear-gradient(
+			180deg,
+			transparent 78%,
+			var(--ptf-color-12) 100%
+		),
+		radial-gradient(circle at 100% 0%, rgba(223, 89, 41, 0.28), transparent 38%),
+		radial-gradient(circle at 0% 58%, rgba(0, 107, 93, 0.42), transparent 46%),
 		var(--ptf-color-12);
 	color: var(--ptf-color-white);
 
@@ -16,8 +32,8 @@
 		top: 0;
 		left: 0;
 		right: 0;
+		z-index: 1;
 		overflow: hidden;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 		background: var(--ptf-accent-1);
 		color: var(--ptf-color-black);
 		white-space: nowrap;
