@@ -329,7 +329,7 @@ const HomeDefault = () => {
               </div>
               <div
                 className="ptf-spacer"
-                style={{ "--ptf-xxl": "8.75rem", "--ptf-md": "5rem" }}
+                style={{ "--ptf-xxl": "11rem", "--ptf-md": "7.5rem" }}
               ></div>
             </section>
 
