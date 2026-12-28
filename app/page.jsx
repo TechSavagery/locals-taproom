@@ -16,6 +16,7 @@ import Image from "next/image";
 import OnTap from "@/components/service/OnTap";
 import ImageGridFour from "../components/image-grid/ImageGridFour";
 import OurStory from "../components/story/OurStory";
+import TriviaNight from "../components/events/TriviaNight";
 import RecordShelf from "../components/records/RecordShelf";
 import { onTapContent } from "../data/onTap";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, CONTACT, INSTAGRAM_URL } from "../lib/site";
@@ -279,6 +280,8 @@ const HomeDefault = () => {
                 style={{ "--ptf-xxl": "10rem", "--ptf-md": "5rem" }}
               ></div>
             </section>
+
+            <TriviaNight />
 
             {/*=============================================
                 Start Vinyl / On Deck Section

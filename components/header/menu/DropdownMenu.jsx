@@ -127,6 +127,14 @@ const menuContent = [
     dropDownItems: [],
   },
   {
+    name: "Trivia",
+    activeClass: "",
+    menuClass: "",
+    page: "/#trivia",
+
+    dropDownItems: [],
+  },
+  {
     name: "Merch",
     activeClass: "",
     menuClass: "",
